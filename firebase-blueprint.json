@@ -1,0 +1,155 @@
+{
+  "entities": {
+    "Course": {
+      "title": "Course",
+      "description": "Digital marketing PDF course or guide published in the storefront catalog.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Course title" },
+        "subtitle": { "type": "string", "description": "Short selling tagline" },
+        "category": { "type": "string", "enum": ["SEO", "PAID_ADS", "EMAIL", "CONTENT", "ANALYTICS"] },
+        "priceUsd": { "type": "number", "description": "Price in USD" },
+        "pageCount": { "type": "integer", "description": "Number of pages in the PDF" },
+        "fileSizeMb": { "type": "number", "description": "Estimated PDF file size in MB" },
+        "edition": { "type": "string", "description": "Edition label such as 2026 Edition" },
+        "rating": { "type": "number", "description": "Average rating out of 5" },
+        "description": { "type": "string", "description": "Full editorial course description" },
+        "modules": { "type": "array", "description": "Bounded syllabus chapter list" },
+        "coverKey": { "type": "string", "description": "Local visual cover identifier" },
+        "featured": { "type": "boolean", "description": "Whether featured on hero banner" },
+        "published": { "type": "boolean", "description": "Whether visible in customer catalog" },
+        "authorName": { "type": "string", "description": "Guide author name" },
+        "createdByUid": { "type": "string", "description": "Admin UID who published the course" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["title", "subtitle", "category", "priceUsd", "pageCount", "fileSizeMb", "edition", "rating", "description", "modules", "coverKey", "featured", "published", "authorName", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "CustomerProfile": {
+      "title": "CustomerProfile",
+      "description": "Private customer account and billing/email delivery preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Customer display name" },
+        "email": { "type": "string", "description": "Primary Google account email" },
+        "deliveryEmail": { "type": "string", "description": "Email address for automated PDF delivery" },
+        "companyName": { "type": "string", "description": "Optional business or agency name" },
+        "autoEmailReceipts": { "type": "boolean", "description": "Whether to send receipts automatically" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "email", "deliveryEmail", "autoEmailReceipts", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order and payment receipt for a purchased PDF course or guide.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "courseCategory": { "type": "string" },
+        "coverKey": { "type": "string" },
+        "pageCount": { "type": "integer" },
+        "amountSubtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "amountTotal": { "type": "number" },
+        "promoCode": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["CARD", "UPI", "WALLET"] },
+        "paymentLast4": { "type": "string" },
+        "gatewayRef": { "type": "string" },
+        "paymentMode": { "type": "string", "enum": ["SANDBOX_TEST"] },
+        "status": { "type": "string", "enum": ["PAID", "REFUNDED"] },
+        "recipientEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "orderNumber", "courseId", "courseTitle", "courseCategory", "coverKey", "pageCount", "amountSubtotal", "discountAmount", "amountTotal", "paymentMethod", "gatewayRef", "paymentMode", "status", "recipientEmail", "createdAt", "updatedAt"]
+    },
+    "SecureDownload": {
+      "title": "SecureDownload",
+      "description": "Tokenized expiring download link record for a purchased PDF guide.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "coverKey": { "type": "string" },
+        "fileName": { "type": "string" },
+        "secureToken": { "type": "string" },
+        "secureUrl": { "type": "string" },
+        "downloadCount": { "type": "integer" },
+        "maxDownloads": { "type": "integer" },
+        "expiresAtEpochMs": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ACTIVE", "REVOKED", "EXPIRED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "orderId", "orderNumber", "courseId", "courseTitle", "coverKey", "fileName", "secureToken", "secureUrl", "downloadCount", "maxDownloads", "expiresAtEpochMs", "status", "createdAt", "updatedAt"]
+    },
+    "EmailDelivery": {
+      "title": "EmailDelivery",
+      "description": "Automated purchase confirmation and secure PDF download link email log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "recipientEmail": { "type": "string" },
+        "senderEmail": { "type": "string" },
+        "subject": { "type": "string" },
+        "bodyPreview": { "type": "string" },
+        "secureUrl": { "type": "string" },
+        "deliveryStatus": { "type": "string", "enum": ["DELIVERED", "RESENT", "QUEUED"] },
+        "attemptNumber": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "orderId", "orderNumber", "courseTitle", "recipientEmail", "senderEmail", "subject", "bodyPreview", "secureUrl", "deliveryStatus", "attemptNumber", "createdAt", "updatedAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Customer saved or wishlisted PDF course guide.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "priceUsd": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseId", "courseTitle", "priceUsd", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/courses/{courseId}": {
+      "schema": { "$ref": "Course" },
+      "description": "Published PDF course and guide catalog."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "CustomerProfile" },
+      "description": "Private customer profile and delivery preferences."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "Order" },
+      "description": "Customer payment orders and receipts."
+    },
+    "/users/{userId}/downloads/{downloadId}": {
+      "schema": { "$ref": "SecureDownload" },
+      "description": "Tokenized expiring secure download links."
+    },
+    "/users/{userId}/emailDeliveries/{deliveryId}": {
+      "schema": { "$ref": "EmailDelivery" },
+      "description": "Automated email delivery history for purchased PDFs."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "Bookmark" },
+      "description": "Customer saved course bookmarks."
+    }
+  }
+}

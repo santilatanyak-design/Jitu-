@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Jitu Digital</string>
+    <string name="brand_tagline">PDF Marketing Playbooks &amp; Growth Guides</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="nav_store">Store</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="sandbox_gateway_notice">Sandbox Test Payment Mode — No real card or bank account is charged.</string>
+    <string name="automated_email_sender">delivery@jitudigital.com</string>
+    <string name="download_ready">Secure PDF link ready</string>
+    <string name="sign_out">Sign out</string>
+    <string name="promo_hint">Promo code (try JITU20 or GROW10)</string>
+</resources>
